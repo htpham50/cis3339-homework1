@@ -7,6 +7,7 @@ const path = require('path');
 const app = express();
 app.use(express.json());
 
+// Define the MongoDB document shapes for students, courses, and enrollments.
 const studentSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   studentId: { type: String, required: true, trim: true, unique: true },
@@ -46,6 +47,7 @@ const publicCourse = (course) => ({
   name: course.name
 });
 
+// Pass async route failures to Express's shared error handler.
 function asyncRoute(handler) {
   return (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
 }
@@ -54,6 +56,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'unavailable' });
 });
 
+// Student and course routes manage records; deleting either also removes related enrollments.
 app.get('/api/students', asyncRoute(async (req, res) => {
   const search = (req.query.search || '').trim();
   const filter = search ? { name: { $regex: search, $options: 'i' } } : {};
@@ -187,6 +190,7 @@ app.use((error, req, res, next) => {
 const PORT = Number(process.env.PORT) || 3000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/cis3339_homework1';
 
+// Connect and initialize indexes before starting the API server.
 async function start() {
   try {
     await mongoose.connect(MONGODB_URI);

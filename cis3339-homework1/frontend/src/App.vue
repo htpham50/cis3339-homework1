@@ -15,6 +15,7 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink to="/enrollments">Enrollments</RouterLink>
       </nav>
     </header>
+    <!-- Keep the shared navigation visible while the selected page changes. -->
     <main><RouterView /></main>
   </div>
 </template>

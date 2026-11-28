@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
+// Send JSON requests to the backend and surface API errors to the store.
 async function request(url, options = {}) {
   const response = await fetch(url, {
     ...options,
@@ -11,6 +12,7 @@ async function request(url, options = {}) {
   return body
 }
 
+// Keep page data and request feedback shared across the student, course, and enrollment views.
 export const useAppStore = defineStore('app', () => {
   const students = ref([])
   const courses = ref([])
@@ -24,6 +26,7 @@ export const useAppStore = defineStore('app', () => {
     success.value = ''
   }
 
+  // Apply consistent loading and feedback behavior to each store action.
   async function run(action, message) {
     loading.value = true
     clearFeedback()
